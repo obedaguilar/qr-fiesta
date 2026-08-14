@@ -3,35 +3,31 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Fiesta;
 use App\Models\Invitado;
 use Illuminate\Http\Request;
 
 class InvitadoController extends Controller
 {
-    public function store(Request $request, $fiesta_id)
+    public function store(Request $request)
     {
         // Validar datos
         $datos = $request->validate([
             'nombre' => 'required|string|max:255',
             'telefono' => 'nullable|string|max:20',
-            'correo' => 'nullable|email',
+            'correo' => 'nullable|email|unique:invitados,correo',
             'asistira' => 'boolean'
         ]);
 
-        // Verificar que exista la fiesta
-        $fiesta = Fiesta::find($fiesta_id);
-
-        if (!$fiesta) {
-            return response()->json([
-                'mensaje' => 'Fiesta no encontrada'
-            ], 404);
-        }
-
-
         // Crear invitado
-        $invitado = $fiesta->invitados()->create($datos);
+        $invitado = Invitado::create([
+            'nombre' => $datos['nombre'],
+            'telefono' => $datos['telefono'] ?? null,
+            'correo' => $datos['correo'] ?? null,
+            'asistira' => $datos['asistira'] ?? false,
+            'fiesta_id' => 1
+        ]);
 
+        // Respuesta
 
         return response()->json([
             'mensaje' => 'Invitado registrado correctamente',

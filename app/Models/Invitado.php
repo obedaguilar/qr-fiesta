@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Invitado extends Model
 {
     protected $fillable = [
-        'fiesta_id',
         'nombre',
         'telefono',
         'correo',
-        'asistira'
+        'asistira',
+        'fiesta_id'
     ];
 
 
